@@ -1,0 +1,34 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.edge.service import Service
+from selenium.webdriver.edge.options import Options
+import time
+
+# Setup Edge driver
+service = Service("msedgedriver.exe")
+options = Options()
+
+driver = webdriver.Edge(service=service, options=options)
+
+# Open Facebook login page
+driver.get("https://www.facebook.com")
+
+driver.maximize_window()
+
+# Locate email and password fields
+email = driver.find_element(By.ID, "email")
+password = driver.find_element(By.ID, "pass")
+
+# Enter credentials (Use dummy or your own for testing)
+email.send_keys("your_email_here")
+password.send_keys("your_password_here")
+
+# Click login button
+login_btn = driver.find_element(By.NAME, "login")
+login_btn.click()
+
+# Wait for homepage to load
+time.sleep(5)
+
+# Close browser
+driver.quit()

@@ -1,0 +1,33 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.edge.service import Service
+from selenium.webdriver.edge.options import Options
+import time
+
+# Setup Edge driver
+service = Service("msedgedriver.exe")
+options = Options()
+
+driver = webdriver.Edge(service=service, options=options)
+
+# Open Google homepage
+driver.get("https://www.google.com")
+driver.maximize_window()
+
+# Locate search box
+search_box = driver.find_element(By.NAME, "q")
+print("Search box located")
+
+# Locate Google Search button (using XPath)
+search_button = driver.find_element(By.XPATH, "(//input[@name='btnK'])[1]")
+print("Google Search button located")
+
+# Locate I'm Feeling Lucky button
+lucky_button = driver.find_element(By.NAME, "btnI")
+print("I'm Feeling Lucky button located")
+
+# Wait to observe
+time.sleep(3)
+
+# Close browser
+driver.quit()

@@ -1,0 +1,32 @@
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.edge.service import Service
+from selenium.webdriver.edge.options import Options
+import time
+
+# Setup Edge options
+edge_options = Options()
+
+# Path to msedgedriver (update path if needed)
+service = Service("msedgedriver.exe")
+
+# Launch Edge browser
+driver = webdriver.Edge(service=service, options=edge_options)
+
+# Open Google homepage
+driver.get("https://www.google.com")
+
+# Maximize window
+driver.maximize_window()
+
+# Locate search box using name attribute
+search_box = driver.find_element(By.NAME, "q")
+
+# Send text to search box
+search_box.send_keys("Selenium Testing")
+
+# Wait for few seconds
+time.sleep(3)
+
+# Close browser
+driver.quit()
