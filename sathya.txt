@@ -1,0 +1,76 @@
+3.2 MITS BRANCH
+
+git init
+echo "# My Git Repository" > README.md
+git add README.md
+git commit -m "Initial commit"
+git remote add origin https://github.com/username/repository.git
+git branch -M master
+git push -u origin master
+type nul > 1.txt
+type nul > 2.txt
+git add .
+git commit -m "Added files"
+git push
+git checkout -b MITS
+git push -u origin MITS
+git checkout master
+git checkout MITS
+git status
+git branch
+git log --oneline
+
+5.2
+3.!DOCTYPE html>
+4.<html>
+5.<head>
+6.    <title>Hello, World!</title>
+7.</head>
+8.<body>
+9.    <h1>Hello, World!</h1>
+10.</body>
+</html>
+
+
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+docker build -t my-html-app 
+docker run -d -p 8080:80 my-html-app
+
+5.3
+FROM alpine:latest
+RUN apk add --no-cache nano
+CMD ["/bin/sh"]
+
+docker build -t alpine-nano .
+
+docker run -it --name nano-container alpine-nano
+
+nano --version
+
+5.4
+docker pull mysql:latest    ,    docker images
+
+docker run --name mysql-container -e MYSQL_ROOT_PASSWORD=root -d mysql:latest   ,    docker ps
+
+docker exec -it mysql-container mysql -uroot -proot ,   SHOW DATABASES;
+
+create table , stopping.
+
+5.5
+
+docker run --name mysql-container --network mynetwork -e MYSQL_ROOT_PASSWORD=root -e 
+
+docker run --name phpmyadmin-container --network mynetwork -d -e PMA_HOST=mysql-container -p 8080:80 phpmyadmin/phpMyAdmin
+
+ http://localhost:8080
+
+create table
+
+docker stop mysql-container phpmyadmin-container
+
+
+
+
